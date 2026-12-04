@@ -5,6 +5,7 @@ All notable changes to this project are documented here.
 ## [Unreleased]
 
 ## 2026-12-04
+- Added a store open/closed toggle: `STORE_OPEN` flag greys out the form and shows a "The store is currently closed." popup with the logo when set to `false`. Currently set to closed.
 - Replaced the header logo (upper-right) with "Dog breadroller whisk logo_v1.png"; adjusted logo container from 68×100 to 84×84 for the square image.
 - Removed the dates/times from the order-close announcement banner: "Orders Close:" and "Alameda Pick-up:" labels kept, "Wed, 10/28 @ 12pm" and "Thurs, 10/29 PM" removed.
 - Removed the date from the bottom-terms line: "All orders and payment must be submitted by" kept, "10/28 @ 12noon." removed.
