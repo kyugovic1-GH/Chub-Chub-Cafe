@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chub Chub Cafe — Order Form</title>
+<style>
+  :root {
+    --aqua: #7fd8e8;
+    --aqua-dark: #2ba8bf;
+    --aqua-light: #e6f7fb;
+    --cream: #fffdf7;
+    --ink: #2b4a52;
+    --pink: #f7a8c4;
+    --mint: #a8e6cf;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+    background: linear-gradient(160deg, var(--aqua-light), #fefefe 60%);
+    color: var(--ink);
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+  }
+  .card {
+    background: var(--cream);
+    width: 100%;
+    max-width: 620px;
+    border-radius: 24px;
+    box-shadow: 0 12px 40px rgba(43, 168, 191, 0.18);
+    overflow: hidden;
+    border: 2px solid var(--aqua);
+  }
+
+  /* ---------- Announcement banner ---------- */
+  .announce {
+    background: var(--ink);
+    color: #fff;
+    padding: 10px 16px;
+    text-align: center;
+    font-size: 0.88rem;
+    font-weight: 600;
+    line-height: 1.5;
+    letter-spacing: 0.2px;
+  }
+  .announce .line + .line { margin-top: 2px; }
+  .announce .accent { color: var(--aqua); }
+
+  .header {
+    background: #8f99fb;
+    padding: 26px 28px;
+    text-align: center;
+    position: relative;
+  }
+  .header h1 {
+    font-size: 1.9rem;
+    letter-spacing: 0.5px;
+    color: #F0FFF0;
+    text-shadow: none;
+  }
+  .header p {
+    color: #F0FFF0;
+    margin-top: 6px;
+    font-size: 0.95rem;
+  }
+  .dog-wrap {
+    position: absolute;
+    top: 14px;
+    right: 16px;
+    width: 84px;
+    height: 84px;
+  }
+  .dog-img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    border-radius: 10px;
+    border: 3px solid #fff;
+    box-shadow: 0 3px 8px rgba(0,0,0,0.18);
+    background: #fff;
+  }
+
+  form { padding: 26px 28px 30px; }
+  .field { margin-bottom: 18px; }
+  label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 6px;
+    font-size: 0.92rem;
+  }
+  label .req { color: var(--pink); }
+  input, select, textarea {
+    width: 100%;
+    padding: 11px 13px;
+    border: 2px solid #cfe9ef;
+    border-radius: 12px;
+    font-size: 0.98rem;
+    font-family: inherit;
+    color: var(--ink);
+    background: #fff;
+    transition: border-color 0.15s, box-shadow 0.15s;
+  }
+  input:focus, select:focus, textarea:focus {
+    outline: none;
+    border-color: var(--aqua-dark);
+    box-shadow: 0 0 0 3px rgba(127, 216, 232, 0.35);
+  }
+  textarea { resize: vertical; min-height: 70px; }
+  .row { display: flex; gap: 14px; }
+  .row .field { flex: 1; }
+  .note { font-size: 0.82rem; color: #6b939b; margin-top: 5px; }
+
+  /* ---------- Item checklist ---------- */
+  .menu {
+    border: 2px solid #cfe9ef;
+    border-radius: 14px;
+    background: #fff;
+    overflow: hidden;
+  }
+  .menu-group + .menu-group { border-top: 1px solid #eaf5f8; }
+  .menu-group-title {
+    background: #8f99fb;
+    color: #F0FFF0;
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+    padding: 8px 13px;
+  }
+  .item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 13px;
+    cursor: pointer;
+    transition: background 0.12s;
+  }
+  .item + .item { border-top: 1px solid #f2f9fb; }
+  .item:hover { background: #f7fcfe; }
+  .item-body { flex: 1; min-width: 0; }
+  .item-name { font-size: 0.94rem; font-weight: 600; display: block; }
+  .item-desc { font-size: 0.8rem; color: #6b939b; display: block; margin-top: 1px; }
+  .item-price {
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: var(--aqua-dark);
+    flex: 0 0 auto;
+    padding-top: 2px;
+  }
+  .qty {
+    width: 54px !important;
+    padding: 5px 6px !important;
+    border-radius: 9px !important;
+    font-size: 0.86rem !important;
+    text-align: center;
+    flex: 0 0 auto;
+  }
+  .qty-label { font-size: 0.72rem; color: #8aabb2; }
+  .qty-select {
+    font: inherit;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--aqua-dark);
+    background: #fff;
+    border: 2px solid #cfe9ef;
+    border-radius: 8px;
+    padding: 5px 18px 5px 7px;
+    width: 40px;
+    min-width: 0;
+    cursor: pointer;
+    flex: 0 0 auto;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    appearance: none;
+    background-image: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%230f6b7d' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 4px center;
+    background-size: 10px 6px;
+  }
+  .qty-select:focus { outline: 2px solid var(--aqua); outline-offset: 1px; }
+
+  .total-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #8f99fb;
+    border: 2px solid var(--aqua);
+    border-radius: 14px;
+    padding: 12px 16px;
+    margin-top: 12px;
+    font-weight: 700;
+  }
+  .total-bar .total-value { color: var(--aqua-dark); font-size: 1.15rem; }
+
+  button {
+    width: 100%;
+    padding: 14px;
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: #F0FFF0;
+    background: #8f99fb;
+    border: none;
+    border-radius: 14px;
+    cursor: pointer;
+    letter-spacing: 0.4px;
+    transition: background 0.15s, transform 0.05s;
+  }
+  button:hover { background: #7a85f9; }
+  button:active { transform: scale(0.99); }
+  .footer {
+    text-align: center;
+    font-size: 0.8rem;
+    color: #8aabb2;
+    margin-top: 16px;
+  }
+  .status {
+    text-align: center;
+    font-size: 0.95rem;
+    font-weight: 600;
+    margin-top: 12px;
+    min-height: 20px;
+  }
+  .status.ok { color: #2f9e6e; }
+  .status.err { color: #d9534f; }
+
+  /* ---------- Payment / terms block ---------- */
+  .terms {
+    background: #fff7fa;
+    border: 2px dashed var(--pink);
+    border-radius: 16px;
+    padding: 16px 18px;
+    margin-top: 4px;
+    font-size: 0.87rem;
+    line-height: 1.55;
+    color: #5a4048;
+  }
+  .terms strong { color: var(--ink); }
+  .terms .zelle {
+    display: inline-block;
+    background: var(--ink);
+    color: #fff;
+    border-radius: 8px;
+    padding: 2px 9px;
+    font-weight: 700;
+    letter-spacing: 0.4px;
+    white-space: nowrap;
+  }
+
+  @media (max-width: 560px) {
+    .row { flex-direction: column; gap: 0; }
+    .announce { font-size: 0.82rem; }
+  }
+
+  /* ---------- Store-closed overlay ---------- */
+  body.store-closed .card {
+    filter: grayscale(0.9) opacity(0.55);
+    pointer-events: none;
+  }
+  .store-closed-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(43, 74, 82, 0.82);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+    padding: 24px;
+  }
+  .store-closed-overlay.show { display: flex; }
+  .store-closed-box {
+    background: var(--cream);
+    border-radius: 24px;
+    padding: 32px 28px;
+    text-align: center;
+    max-width: 360px;
+    width: 100%;
+    box-shadow: 0 18px 50px rgba(0,0,0,0.35);
+    border: 2px solid var(--aqua);
+  }
+  .store-closed-box .closed-title {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--ink);
+    margin-bottom: 18px;
+    line-height: 1.3;
+    position: relative;
+    display: inline-block;
+    padding-right: 32px;
+  }
+  .close-popup {
+    position: absolute;
+    top: -30px;
+    right: -157px;          /* moved 5px further right */
+    background: transparent;
+    border: none;
+    font-size: 1.5rem;
+    color: var(--ink);
+    cursor: pointer;
+    line-height: 1;
+    padding: 0;
+    border-radius: 4px;
+  }
+  .close-popup:hover {
+    background: rgba(43, 74, 82, 0.08);
+  }
+  .store-closed-box img {
+    width: 140px;
+    height: 140px;
+    object-fit: contain;
+    border-radius: 14px;
+  }
+</style>
+</head>
+<body>
+  <div class="card">
+
+    <!-- ===== Top announcement ===== -->
+    <div class="announce">
+      <div class="line">🫣 <span class="accent">Orders Close:</span></div>
+      <div class="line"><span class="accent">Alameda Pick-up:</span></div>
+    </div>
+
+    <div class="header">
+      <div class="dog-wrap">
+        <img class="dog-img" src="logo.png" alt="Chub Chub Cafe logo">
+      </div>
+      <h1>Chub Chub Cafe</h1>
+      <p>Homemade with love</p>
+    </div>
+
+    <form id="orderForm">
+      <div class="field">
+        <label>Name <span class="req">*</span></label>
+        <input type="text" name="Name" required placeholder="Your name">
+      </div>
+
+      <div class="row">
+        <div class="field">
+          <label>Phone Number <span class="req">*</span></label>
+          <input type="tel" name="Phone" required placeholder="(123) 456-7890">
+        </div>
+        <div class="field">
+          <label>City you're ordering from <span class="req">*</span></label>
+          <input type="text" name="City" required placeholder="e.g. Alameda">
+        </div>
+      </div>
+
+      <div class="field">
+        <label>Items <span class="req">*</span></label>
+        <div class="menu" id="menu">
+          <div class="menu-group">
+            <div class="menu-group-title">Menu</div>
+            <label class="item" for="qty-inari">
+              <span class="item-body">
+                <span class="item-name">Inari</span>
+              </span>
+              <select class="qty-select" id="qty-inari" name="Inari" data-item="Inari">
+                <option value="0">0</option>
+                <option value="1">1</option>
+                <option value="2">2</option>
+                <option value="3">3</option>
+                <option value="4">4</option>
+                <option value="5">5</option>
+              </select>
+            </label>
+            <label class="item" for="qty-levain">
+              <span class="item-body">
+                <span class="item-name">Levain Cookie</span>
+              </span>
+              <select class="qty-select" id="qty-levain" name="Levain Cookie" data-item="Levain Cookie">
+                <option value="0">0</option>
+                <option value="1">1</option>
+                <option value="2">2</option>
+                <option value="3">3</option>
+                <option value="4">4</option>
+                <option value="5">5</option>
+              </select>
+            </label>
+            <label class="item" for="qty-ube">
+              <span class="item-body">
+                <span class="item-name">Ube Crinkle Cookie</span>
+              </span>
+              <select class="qty-select" id="qty-ube" name="Ube Crinkle Cookie" data-item="Ube Crinkle Cookie">
+                <option value="0">0</option>
+                <option value="1">1</option>
+                <option value="2">2</option>
+                <option value="3">3</option>
+                <option value="4">4</option>
+                <option value="5">5</option>
+              </select>
+            </label>
+          </div>
+        </div>
+        <div class="total-bar">
+          <span>Estimated total</span>
+          <span class="total-value" id="total">$0.00</span>
+        </div>
+        <div class="note">Choose a quantity for each item. We'll confirm final price by text.</div>
+      </div>
+
+      <div class="field">
+        <label>Special Requests / Allergies</label>
+        <textarea name="Special Requests" placeholder="Allergies, dietary needs, custom message, etc."></textarea>
+      </div>
+
+      <button type="submit">Send Order 💌</button>
+      <div class="status" id="status" role="status"></div>
+
+      <!-- ===== Bottom terms ===== -->
+      <div class="terms">
+        <strong>All orders and payment must be submitted by</strong><br>
+        Payment can be sent via Zelle <span class="zelle">310-367-1734</span><br>
+        We'll confirm your order &amp; pick-up location via text after receiving payment.
+      </div>
+    </form>
+  </div>
+
+  <!-- ===== Store-closed overlay ===== -->
+  <div class="store-closed-overlay" id="storeClosedOverlay">
+    <div class="store-closed-box">
+      <div class="closed-title">
+        The store is currently closed.
+        <button type="button" class="close-popup" id="closePopupBtn" aria-label="Close">×</button>
+      </div>
+      <img src="logo.png" alt="Chub Chub Cafe logo">
+    </div>
+  </div>
+
+<script>
+  // 👇 STORE TOGGLE — set to false to close the store (greys out form + shows closed popup)
+  var STORE_OPEN = false;
+
+  // 👇 Paste your deployed Google Apps Script Web App URL here (after setup)
+  const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxq2E7C3NzUb0V8bZo9g5q8VunEcGmdw2rx8ff8NbuJ0TZwOA1Hepk1DQU4_EFd47yU/exec";
+
+  /* ---------- Live estimated total ---------- */
+  /* Prices are 0 until Kat confirms them — set PRICES below to enable totals. */
+  var PRICES = { "Inari": 0, "Levain Cookie": 0, "Ube Crinkle Cookie": 0 };
+
+  function updateTotal() {
+    var total = 0;
+    document.querySelectorAll('#menu .qty-select').forEach(function (sel) {
+      var qty = parseInt(sel.value || "0", 10) || 0;
+      total += (PRICES[sel.dataset.item] || 0) * qty;
+    });
+    document.getElementById('total').textContent = '$' + total.toFixed(2);
+    return total;
+  }
+
+  document.getElementById('menu').addEventListener('change', function (e) {
+    if (e.target.classList.contains('qty-select')) updateTotal();
+  });
+
+  /* ---------- Submit ---------- */
+  document.getElementById("orderForm").addEventListener("submit", function (e) {
+    e.preventDefault();
+    const f = e.target;
+    const get = (n) => (f.elements[n] ? f.elements[n].value.trim() : "");
+    const status = document.getElementById("status");
+    const btn = f.querySelector("button[type=submit]");
+
+    // Collect selected quantities, e.g. "2 × Inari"
+    const picked = [];
+    document.querySelectorAll('#menu .qty-select').forEach(function (sel) {
+      const qty = parseInt(sel.value || "0", 10) || 0;
+      if (qty > 0) picked.push(qty + " × " + sel.dataset.item);
+    });
+    if (!picked.length) {
+      status.textContent = "Please choose at least one item.";
+      status.className = "status err";
+      return;
+    }
+
+    const data = {
+      name: get("Name"),
+      phone: get("Phone"),
+      neededBy: "City: " + get("City"),
+      items: picked.join("; ") + " — Total $" + updateTotal().toFixed(2),
+      special: get("Special Requests")
+    };
+
+    btn.disabled = true;
+    btn.textContent = "Sending...";
+    status.textContent = "";
+    status.className = "status";
+
+    fetch(SCRIPT_URL, {
+      method: "POST",
+      mode: "no-cors",
+      headers: { "Content-Type": "text/plain;charset=utf-8" },
+      body: JSON.stringify(data)
+    })
+      .then(function () {
+        btn.disabled = false;
+        btn.textContent = "Send Order 💌";
+        status.textContent = "Order sent! We'll text you to confirm. 🧁";
+        status.className = "status ok";
+        f.reset();
+        document.querySelectorAll('#menu .qty-select').forEach(function (sel) { sel.value = '0'; });
+        updateTotal();
+      })
+      .catch(function () {
+        btn.disabled = false;
+        btn.textContent = "Send Order 💌";
+        status.textContent = "Something went wrong. Please try again.";
+        status.className = "status err";
+      });
+  });
+
+  updateTotal();
+
+  /* ---------- Store open/closed toggle ---------- */
+  function applyStoreState() {
+    var overlay = document.getElementById("storeClosedOverlay");
+    if (STORE_OPEN) {
+      // Open: nothing to grey out, no popup
+      document.body.classList.remove("store-closed");
+      overlay.classList.remove("show");
+      return;
+    }
+    // Closed: grey out the card and disable all form controls
+    document.body.classList.add("store-closed");
+    overlay.classList.add("show");
+    document.getElementById("orderForm").querySelectorAll(
+      "input, select, textarea, button"
+    ).forEach(function (el) { el.disabled = true; });
+  }
+
+  // Allow closing the popup without re-opening the store
+  document.getElementById("closePopupBtn").addEventListener("click", function () {
+    document.getElementById("storeClosedOverlay").classList.remove("show");
+  });
+
+  applyStoreState();
+</script>
+</body>
+</html>
