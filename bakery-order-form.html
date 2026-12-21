@@ -349,29 +349,10 @@
       </div>
 
       <div class="field">
-        <label>Items <span class="req">*</span></label>
+        <label>Seasonal <span class="req">*</span></label>
         <div class="menu" id="menu">
           <div class="menu-group">
             <div class="menu-group-title">Menu</div>
-            <label class="item" for="qty-ube-crinkles">
-              <span class="item-body">
-                <span class="item-name">Ube Crinkles <span class="item-desc">(1 Dozen)</span></span>
-              </span>
-              <span class="item-price">$45</span>
-              <select class="qty-select" id="qty-ube-crinkles" name="Ube Crinkles" data-item="Ube Crinkles">
-                <option value="0">0</option>
-                <option value="1">1</option>
-                <option value="2">2</option>
-                <option value="3">3</option>
-                <option value="4">4</option>
-                <option value="5">5</option>
-                <option value="6">6</option>
-                <option value="7">7</option>
-                <option value="8">8</option>
-                <option value="9">9</option>
-                <option value="10">10</option>
-              </select>
-            </label>
             <label class="item" for="qty-peppermint-cocoa">
               <span class="item-body">
                 <span class="item-name">Peppermint Hot Cocoa Crinkles <span class="item-desc">(1 Dozen)</span></span>
@@ -475,7 +456,7 @@
 
   /* ---------- Live estimated total ---------- */
   /* Prices are 0 until Kat confirms them — set PRICES below to enable totals. */
-  var PRICES = { "Ube Crinkles": 45, "Peppermint Hot Cocoa Crinkles": 40, "Holiday Chub Tub": 50, "DIY Cookie Kit": 35 };
+  var PRICES = { "Peppermint Hot Cocoa Crinkles": 40, "Holiday Chub Tub": 50, "DIY Cookie Kit": 35 };
 
   function updateTotal() {
     var total = 0;
