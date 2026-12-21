@@ -130,9 +130,12 @@
     text-transform: uppercase;
     padding: 8px 13px;
   }
-  /* Seasonal (first box) header: original blue, black text */
+  /* Seasonal (first box) header: blue bar, letters alternate red/green */
   #menu .menu-group-title {
-    color: #000000;
+    color: #ff2d2d;
+  }
+  #menu .menu-group-title span:nth-child(even) {
+    color: #1fd35a;
   }
   .item {
     display: flex;
@@ -356,7 +359,7 @@
         <label>Menu <span class="req">*</span></label>
         <div class="menu" id="menu">
           <div class="menu-group">
-            <div class="menu-group-title">Seasonal</div>
+            <div class="menu-group-title"><span>S</span><span>e</span><span>a</span><span>s</span><span>o</span><span>n</span><span>a</span><span>l</span></div>
             <label class="item" for="qty-peppermint-cocoa">
               <span class="item-body">
                 <span class="item-name">Peppermint Hot Cocoa Crinkles <span class="item-desc">(1 Dozen)</span></span>
