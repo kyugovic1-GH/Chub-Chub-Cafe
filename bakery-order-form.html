@@ -344,9 +344,30 @@
     </div>
 
     <form id="orderForm">
-      <div class="field">
-        <label>Name <span class="req">*</span></label>
-        <input type="text" name="Name" required placeholder="Your name">
+      <div class="row">
+        <div class="field">
+          <label>Name <span class="req">*</span></label>
+          <input type="text" name="Name" required placeholder="Your name">
+        </div>
+        <div class="field">
+          <label>PickUp Date:</label>
+          <select name="Pickup Date">
+            <option value="">Select date</option>
+            <option value="Dec 22">Tue, Dec 22</option>
+            <option value="Dec 23">Wed, Dec 23</option>
+            <option value="Dec 24">Thu, Dec 24 (Christmas Eve)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>PickUp Time:</label>
+          <select name="Pickup Time">
+            <option value="">Select time</option>
+            <option value="10am-12pm">10am–12pm</option>
+            <option value="12pm-2pm">12pm–2pm</option>
+            <option value="2pm-4pm">2pm–4pm</option>
+            <option value="4pm-6pm">4pm–6pm</option>
+          </select>
+        </div>
       </div>
 
       <div class="field">
@@ -757,6 +778,8 @@
       name: get("Name"),
       email: get("Email"),
       phone: get("Phone"),
+      pickupDate: get("Pickup Date"),
+      pickupTime: get("Pickup Time"),
       neededBy: "City: " + get("City"),
       items: picked.join("; ") + " — Total $" + updateTotal().toFixed(2),
       special: get("Special Requests")
