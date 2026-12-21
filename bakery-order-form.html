@@ -243,6 +243,30 @@
     margin-top: 12px;
     min-height: 20px;
   }
+  /* Chubtastic pop-up */
+  .chub-pop {
+    position: fixed;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 2s ease;
+    z-index: 2000;
+  }
+  .chub-pop.show { opacity: 1; }
+  .chub-pop .chub-box {
+    background: var(--cream);
+    border: 3px solid var(--aqua);
+    border-radius: 22px;
+    padding: 22px 30px;
+    font-size: 1.6rem;
+    font-weight: 700;
+    color: var(--ink);
+    box-shadow: 0 14px 40px rgba(43, 74, 82, 0.3);
+    text-align: center;
+  }
   .status.ok { color: #2f9e6e; }
   .status.err { color: #d9534f; }
 
@@ -737,6 +761,8 @@
     </form>
   </div>
 
+  <div class="chub-pop" id="chubPop"><div class="chub-box">Have a Chubtastic Day!</div></div>
+
   <!-- ===== Store-closed overlay ===== -->
   <div class="store-closed-overlay" id="storeClosedOverlay">
     <div class="store-closed-box">
@@ -777,6 +803,13 @@
       if (e.target.classList.contains('qty-select')) updateTotal();
     });
   });
+
+  /* ---------- Chubtastic pop-up (visible 2s, fades over 2s) ---------- */
+  function showChubPop() {
+    var el = document.getElementById("chubPop");
+    el.classList.add("show");
+    setTimeout(function () { el.classList.remove("show"); }, 2000);
+  }
 
   /* ---------- Submit ---------- */
   document.getElementById("orderForm").addEventListener("submit", function (e) {
@@ -825,6 +858,7 @@
         btn.textContent = "Send Order 💌";
         status.textContent = "Order sent! We'll text you to confirm. 🧁";
         status.className = "status ok";
+        showChubPop();
         f.reset();
         document.querySelectorAll('.menu .qty-select').forEach(function (sel) { sel.value = '0'; });
         updateTotal();
