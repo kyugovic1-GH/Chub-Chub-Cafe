@@ -531,6 +531,125 @@
             </label>
           </div>
         </div>
+        <div class="menu" id="partyMenu">
+          <div class="menu-group">
+            <div class="menu-group-title">Party order</div>
+            <label class="item" for="qty-ube-crinkles-party">
+              <span class="item-body">
+                <span class="item-name">Ube Crinkles <span class="item-desc">(1 Dozen)</span></span>
+              </span>
+              <span class="item-price">$45</span>
+              <select class="qty-select" id="qty-ube-crinkles-party" name="Ube Crinkles" data-item="Ube Crinkles">
+                <option value="0">0</option>
+                <option value="1">1</option>
+                <option value="2">2</option>
+                <option value="3">3</option>
+                <option value="4">4</option>
+                <option value="5">5</option>
+                <option value="6">6</option>
+                <option value="7">7</option>
+                <option value="8">8</option>
+                <option value="9">9</option>
+                <option value="10">10</option>
+              </select>
+            </label>
+            <label class="item" for="qty-levain-cookies-party">
+              <span class="item-body">
+                <span class="item-name">Levain Cookies <span class="item-desc">(4 Counts)</span></span>
+              </span>
+              <span class="item-price">$25</span>
+              <select class="qty-select" id="qty-levain-cookies-party" name="Levain Cookies" data-item="Levain Cookies">
+                <option value="0">0</option>
+                <option value="1">1</option>
+                <option value="2">2</option>
+                <option value="3">3</option>
+                <option value="4">4</option>
+                <option value="5">5</option>
+                <option value="6">6</option>
+                <option value="7">7</option>
+                <option value="8">8</option>
+                <option value="9">9</option>
+                <option value="10">10</option>
+              </select>
+            </label>
+            <label class="item" for="qty-spam-musubis-party">
+              <span class="item-body">
+                <span class="item-name">Spam Musubis <span class="item-desc">(6 Counts)</span></span>
+              </span>
+              <span class="item-price">$25</span>
+              <select class="qty-select" id="qty-spam-musubis-party" name="Spam Musubis" data-item="Spam Musubis">
+                <option value="0">0</option>
+                <option value="1">1</option>
+                <option value="2">2</option>
+                <option value="3">3</option>
+                <option value="4">4</option>
+                <option value="5">5</option>
+                <option value="6">6</option>
+                <option value="7">7</option>
+                <option value="8">8</option>
+                <option value="9">9</option>
+                <option value="10">10</option>
+              </select>
+            </label>
+            <label class="item" for="qty-spam-inaris-party">
+              <span class="item-body">
+                <span class="item-name">Spam Inaris <span class="item-desc">(20 Counts)</span></span>
+              </span>
+              <span class="item-price">$40</span>
+              <select class="qty-select" id="qty-spam-inaris-party" name="Spam Inaris" data-item="Spam Inaris">
+                <option value="0">0</option>
+                <option value="1">1</option>
+                <option value="2">2</option>
+                <option value="3">3</option>
+                <option value="4">4</option>
+                <option value="5">5</option>
+                <option value="6">6</option>
+                <option value="7">7</option>
+                <option value="8">8</option>
+                <option value="9">9</option>
+                <option value="10">10</option>
+              </select>
+            </label>
+            <label class="item" for="qty-yuzu-tuna-inaris-party">
+              <span class="item-body">
+                <span class="item-name">Yuzu Tuna Inaris <span class="item-desc">(20 Counts)</span></span>
+              </span>
+              <span class="item-price">$40</span>
+              <select class="qty-select" id="qty-yuzu-tuna-inaris-party" name="Yuzu Tuna Inaris" data-item="Yuzu Tuna Inaris">
+                <option value="0">0</option>
+                <option value="1">1</option>
+                <option value="2">2</option>
+                <option value="3">3</option>
+                <option value="4">4</option>
+                <option value="5">5</option>
+                <option value="6">6</option>
+                <option value="7">7</option>
+                <option value="8">8</option>
+                <option value="9">9</option>
+                <option value="10">10</option>
+              </select>
+            </label>
+            <label class="item" for="qty-plain-inaris-party">
+              <span class="item-body">
+                <span class="item-name">Plain Inaris (Vegetarian) <span class="item-desc">(20 Counts)</span></span>
+              </span>
+              <span class="item-price">$35</span>
+              <select class="qty-select" id="qty-plain-inaris-party" name="Plain Inaris (Vegetarian)" data-item="Plain Inaris (Vegetarian)">
+                <option value="0">0</option>
+                <option value="1">1</option>
+                <option value="2">2</option>
+                <option value="3">3</option>
+                <option value="4">4</option>
+                <option value="5">5</option>
+                <option value="6">6</option>
+                <option value="7">7</option>
+                <option value="8">8</option>
+                <option value="9">9</option>
+                <option value="10">10</option>
+              </select>
+            </label>
+          </div>
+        </div>
 
         <div class="total-bar">
           <span>Estimated total</span>
@@ -577,12 +696,15 @@
   /* ---------- Live estimated total ---------- */
   /* Prices are 0 until Kat confirms them — set PRICES below to enable totals. */
   var PRICES = { "Peppermint Hot Cocoa Crinkles": 40, "Holiday Chub Tub": 50, "DIY Cookie Kit": 35, "Ube Crinkles": 20, "Levain Cookies": 25, "Spam Musubis": 25, "Spam Inaris": 12, "Yuzu Tuna Inaris": 14, "Plain Inaris (Vegetarian)": 10 };
+  // Party-order prices differ from the personal-order prices for the same item names
+  var PARTY_PRICES = { "Ube Crinkles": 45, "Levain Cookies": 25, "Spam Musubis": 25, "Spam Inaris": 40, "Yuzu Tuna Inaris": 40, "Plain Inaris (Vegetarian)": 35 };
 
   function updateTotal() {
     var total = 0;
     document.querySelectorAll('.menu .qty-select').forEach(function (sel) {
       var qty = parseInt(sel.value || "0", 10) || 0;
-      total += (PRICES[sel.dataset.item] || 0) * qty;
+      var party = sel.closest('#partyMenu');
+      total += ((party ? PARTY_PRICES[sel.dataset.item] : PRICES[sel.dataset.item]) || 0) * qty;
     });
     document.getElementById('total').textContent = '$' + total.toFixed(2);
     return total;
