@@ -51,6 +51,7 @@
     text-align: left;
   }
   .announce .line-offset { padding-left: 24px; }
+  .announce .delivery-note { font-style: italic; }
   .announce .line + .line { margin-top: 2px; }
   .announce .accent { color: var(--aqua); }
 
@@ -334,7 +335,7 @@
       <div class="announce-inner">
         <div class="line"><span class="accent">Orders open!</span></div>
         <div class="line"><span class="accent">Alameda Pick-up:</span></div>
-        <div class="line line-offset"><span class="accent">Delivery coming soon.</span></div>
+        <div class="line line-offset"><span class="accent delivery-note">Delivery coming soon.</span></div>
       </div>
     </div>
 
@@ -350,6 +351,11 @@
       <div class="field">
         <label>Name <span class="req">*</span></label>
         <input type="text" name="Name" required placeholder="Your name">
+      </div>
+
+      <div class="field">
+        <label>Email</label>
+        <input type="email" name="Email" placeholder="you@example.com">
       </div>
 
       <div class="row">
@@ -753,6 +759,7 @@
 
     const data = {
       name: get("Name"),
+      email: get("Email"),
       phone: get("Phone"),
       neededBy: "City: " + get("City"),
       items: picked.join("; ") + " — Total $" + updateTotal().toFixed(2),
