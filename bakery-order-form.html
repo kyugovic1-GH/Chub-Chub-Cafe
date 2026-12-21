@@ -270,6 +270,8 @@
   @media (max-width: 560px) {
     .row { flex-direction: column; gap: 0; }
     .announce { font-size: 0.82rem; }
+    /* Reserve room for the absolutely-positioned logo so the centered title never runs under it */
+    .header { padding-left: 108px; padding-right: 108px; }
   }
 
   /* ---------- Store-closed overlay ---------- */
