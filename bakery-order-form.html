@@ -114,6 +114,10 @@
   textarea { resize: vertical; min-height: 70px; }
   .row { display: flex; gap: 14px; }
   .row .field { flex: 1; }
+  /* Name row: Name at ~half form width, pickup selects compact */
+  #orderForm > .row:first-child .name-field { flex: 0 0 50%; }
+  #orderForm > .row:first-child .pickup-field { flex: 0 0 auto; width: 110px; }
+  #orderForm > .row:first-child .pickup-field select { width: 110px; }
   .note { font-size: 0.82rem; color: #6b939b; margin-top: 5px; }
 
   /* ---------- Item checklist ---------- */
@@ -345,11 +349,11 @@
 
     <form id="orderForm">
       <div class="row">
-        <div class="field">
+        <div class="field name-field">
           <label>Name <span class="req">*</span></label>
           <input type="text" name="Name" required placeholder="Your name">
         </div>
-        <div class="field">
+        <div class="field pickup-field">
           <label>PickUp Date:</label>
           <select name="Pickup Date">
             <option value="">Select date</option>
@@ -358,7 +362,7 @@
             <option value="Dec 24">Thu, Dec 24 (Christmas Eve)</option>
           </select>
         </div>
-        <div class="field">
+        <div class="field pickup-field">
           <label>PickUp Time:</label>
           <select name="Pickup Time">
             <option value="">Select time</option>
