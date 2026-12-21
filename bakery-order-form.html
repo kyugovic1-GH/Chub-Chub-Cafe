@@ -46,6 +46,10 @@
     line-height: 1.5;
     letter-spacing: 0.2px;
   }
+  .announce-inner {
+    display: inline-block;
+    text-align: left;
+  }
   .announce .line-offset { padding-left: 24px; }
   .announce .delivery-note { font-style: italic; }
   .announce .line + .line { margin-top: 2px; }
@@ -328,9 +332,11 @@
 
     <!-- ===== Top announcement ===== -->
     <div class="announce">
-      <div class="line"><span class="accent">Orders open!</span></div>
-      <div class="line"><span class="accent">Alameda Pick-up:</span></div>
-      <div class="line line-offset"><span class="accent delivery-note">Delivery coming soon.</span></div>
+      <div class="announce-inner">
+        <div class="line"><span class="accent">Orders open!</span></div>
+        <div class="line"><span class="accent">Alameda Pick-up:</span></div>
+        <div class="line line-offset"><span class="accent delivery-note">Delivery coming soon.</span></div>
+      </div>
     </div>
 
     <div class="header">
