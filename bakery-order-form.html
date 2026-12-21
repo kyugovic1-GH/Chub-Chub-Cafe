@@ -411,6 +411,10 @@
               </select>
             </label>
           </div>
+        </div>
+        <div class="menu" id="personalMenu">
+          <div class="menu-group">
+            <div class="menu-group-title">Personal order</div>
             <label class="item" for="qty-ube-crinkles-personal">
               <span class="item-body">
                 <span class="item-name">Ube Crinkles <span class="item-desc">(4 Counts)</span></span>
@@ -525,6 +529,7 @@
                 <option value="10">10</option>
               </select>
             </label>
+          </div>
         </div>
 
         <div class="total-bar">
@@ -575,7 +580,7 @@
 
   function updateTotal() {
     var total = 0;
-    document.querySelectorAll('#menu .qty-select').forEach(function (sel) {
+    document.querySelectorAll('.menu .qty-select').forEach(function (sel) {
       var qty = parseInt(sel.value || "0", 10) || 0;
       total += (PRICES[sel.dataset.item] || 0) * qty;
     });
@@ -583,8 +588,10 @@
     return total;
   }
 
-  document.getElementById('menu').addEventListener('change', function (e) {
-    if (e.target.classList.contains('qty-select')) updateTotal();
+  document.querySelectorAll('.menu').forEach(function (m) {
+    m.addEventListener('change', function (e) {
+      if (e.target.classList.contains('qty-select')) updateTotal();
+    });
   });
 
   /* ---------- Submit ---------- */
@@ -597,7 +604,7 @@
 
     // Collect selected quantities, e.g. "2 × Inari"
     const picked = [];
-    document.querySelectorAll('#menu .qty-select').forEach(function (sel) {
+    document.querySelectorAll('.menu .qty-select').forEach(function (sel) {
       const qty = parseInt(sel.value || "0", 10) || 0;
       if (qty > 0) picked.push(qty + " × " + sel.dataset.item);
     });
@@ -632,7 +639,7 @@
         status.textContent = "Order sent! We'll text you to confirm. 🧁";
         status.className = "status ok";
         f.reset();
-        document.querySelectorAll('#menu .qty-select').forEach(function (sel) { sel.value = '0'; });
+        document.querySelectorAll('.menu .qty-select').forEach(function (sel) { sel.value = '0'; });
         updateTotal();
       })
       .catch(function () {
