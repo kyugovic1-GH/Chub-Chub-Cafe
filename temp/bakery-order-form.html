@@ -1,0 +1,889 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chub Chub Cafe — Order Form</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --aqua: #7fd8e8;
+    --aqua-dark: #2ba8bf;
+    --aqua-light: #e6f7fb;
+    --cream: #fffdf7;
+    --ink: #2b4a52;
+    --pink: #f7a8c4;
+    --mint: #a8e6cf;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+    background: linear-gradient(160deg, var(--aqua-light), #fefefe 60%);
+    color: var(--ink);
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+  }
+  .card {
+    background: var(--cream);
+    width: 100%;
+    max-width: 620px;
+    border-radius: 24px;
+    box-shadow: 0 12px 40px rgba(43, 168, 191, 0.18);
+    overflow: hidden;
+    border: 2px solid var(--aqua);
+  }
+
+  /* ---------- Announcement banner ---------- */
+  .announce {
+    background: var(--ink);
+    color: #fff;
+    padding: 10px 16px;
+    text-align: center;
+    font-size: 0.88rem;
+    font-weight: 600;
+    line-height: 1.5;
+    letter-spacing: 0.2px;
+  }
+  .announce .line-big { font-size: 1.21rem; }
+  .announce .line + .line { margin-top: 2px; }
+  .announce .accent { color: var(--aqua); }
+
+  .header {
+    background: #C1ECEC;
+    padding: 26px 28px;
+    text-align: center;
+    position: relative;
+  }
+  .header h1 {
+    font-family: "Fredoka", "Baloo 2", "Cooper Black", "Arial Rounded MT Bold", "Trebuchet MS", sans-serif;
+    font-weight: 700;
+    font-size: 2.47rem;
+    letter-spacing: 1px;
+    color: #2b4a52;
+    text-shadow: none;
+  }
+  .header h1 .cafe-line { display: block; line-height: 1; margin-top: -0.05em; }
+  .header p {
+    color: #2b4a52;
+    margin-top: 6px;
+    font-size: 0.95rem;
+  }
+  .dog-wrap {
+    position: absolute;
+    top: 14px;
+    right: 16px;
+    width: 84px;
+    height: 84px;
+  }
+  .dog-img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    border-radius: 10px;
+    border: 3px solid #fff;
+    box-shadow: 0 3px 8px rgba(0,0,0,0.18);
+    background: #fff;
+  }
+
+  form { padding: 26px 28px 30px; }
+  .field { margin-bottom: 18px; }
+  label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 6px;
+    font-size: 0.92rem;
+  }
+  label .req { color: var(--pink); }
+  input, select, textarea {
+    width: 100%;
+    padding: 11px 13px;
+    border: 2px solid #cfe9ef;
+    border-radius: 12px;
+    font-size: 0.98rem;
+    font-family: inherit;
+    color: var(--ink);
+    background: #fff;
+    transition: border-color 0.15s, box-shadow 0.15s;
+  }
+  input:focus, select:focus, textarea:focus {
+    outline: none;
+    border-color: var(--aqua-dark);
+    box-shadow: 0 0 0 3px rgba(127, 216, 232, 0.35);
+  }
+  textarea { resize: vertical; min-height: 70px; }
+  .row { display: flex; gap: 14px; }
+  .row .field { flex: 1; }
+  /* Name row: Name at ~half form width, pickup selects compact */
+  #orderForm > .row:first-child .name-field { flex: 0 0 50%; }
+  #orderForm > .row:first-child .pickup-field { flex: 0 0 auto; width: 110px; }
+  #orderForm > .row:first-child .pickup-field select { width: 110px; }
+  /* 85% of the current 0.98rem select size, rounded up */
+  #orderForm > .row:first-child .pickup-field select { font-size: 0.68rem; }
+  #orderForm > .row:first-child .pickup-field input[type="date"] { width: 100%; font-size: 0.68rem; padding: 9px 8px; }
+  #orderForm > .row:first-child .pickup-field .date-note { font-size: 0.62rem; color: #6b939b; margin-top: 4px; line-height: 1.2; }
+  .note { font-size: 0.82rem; color: #6b939b; margin-top: 5px; }
+
+  /* ---------- Item checklist ---------- */
+  .menu {
+    border: 2px solid #cfe9ef;
+    border-radius: 14px;
+    background: #fff;
+    overflow: hidden;
+  }
+  .menu-group + .menu-group { border-top: 1px solid #eaf5f8; }
+  .menu-group-title {
+    background: #C1ECEC;
+    color: #2b4a52;
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+    padding: 8px 13px;
+  }
+  /* Seasonal (first box) header: blue bar, letters alternate red/green */
+  #menu .menu-group-title {
+    color: #ff2d2d;
+  }
+  #menu .menu-group-title span:nth-child(even) {
+    color: #228B22;
+  }
+  .item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 13px;
+    cursor: pointer;
+    transition: background 0.12s;
+  }
+  .item + .item { border-top: 1px solid #f2f9fb; }
+  .item:hover { background: #f7fcfe; }
+  .item-body { flex: 1; min-width: 0; }
+  .item-name { font-size: 0.94rem; font-weight: 600; display: block; }
+  .item-name .avocado { font-style: italic; font-weight: 400; color: #6b939b; }
+  .item-desc { font-size: 0.8rem; color: #6b939b; display: block; margin-top: 1px; }
+  .item-price {
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: var(--aqua-dark);
+    flex: 0 0 auto;
+    padding-top: 2px;
+  }
+  .qty {
+    width: 54px !important;
+    padding: 5px 6px !important;
+    border-radius: 9px !important;
+    font-size: 0.86rem !important;
+    text-align: center;
+    flex: 0 0 auto;
+  }
+  .qty-label { font-size: 0.72rem; color: #8aabb2; }
+  .qty-select {
+    font: inherit;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--aqua-dark);
+    background: #fff;
+    border: 2px solid #cfe9ef;
+    border-radius: 8px;
+    padding: 5px 18px 5px 7px;
+    width: 40px;
+    min-width: 0;
+    cursor: pointer;
+    flex: 0 0 auto;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    appearance: none;
+    background-image: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%230f6b7d' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 4px center;
+    background-size: 10px 6px;
+  }
+  .qty-select:focus { outline: 2px solid var(--aqua); outline-offset: 1px; }
+
+  .total-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #C1ECEC;
+    border: 2px solid var(--aqua);
+    border-radius: 14px;
+    padding: 12px 16px;
+    margin-top: 12px;
+    font-weight: 700;
+  }
+  .total-bar .total-value { color: var(--aqua-dark); font-size: 1.15rem; }
+
+  button {
+    width: 100%;
+    padding: 14px;
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: #2b4a52;
+    background: #C1ECEC;
+    border: none;
+    border-radius: 14px;
+    cursor: pointer;
+    letter-spacing: 0.4px;
+    transition: background 0.15s, transform 0.05s;
+  }
+  button:hover { background: #9fd9d9; }
+  button:active { transform: scale(0.99); }
+  .thanks { text-align: center; font-size: 0.9rem; font-weight: 600; color: var(--ink); margin-bottom: 14px; }
+  .footer {
+    text-align: center;
+    font-size: 0.8rem;
+    color: #8aabb2;
+    margin-top: 16px;
+  }
+  .status {
+    text-align: center;
+    font-size: 0.95rem;
+    font-weight: 600;
+    margin-top: 12px;
+    min-height: 20px;
+  }
+  /* Chubtastic pop-up */
+  .chub-pop {
+    position: fixed;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 2s ease;
+    z-index: 2000;
+  }
+  .chub-pop.show { opacity: 1; }
+  .chub-pop .chub-box {
+    background: var(--cream);
+    border: 3px solid var(--aqua);
+    border-radius: 22px;
+    padding: 22px 30px;
+    font-size: 1.6rem;
+    font-weight: 700;
+    color: var(--ink);
+    box-shadow: 0 14px 40px rgba(43, 74, 82, 0.3);
+    text-align: center;
+  }
+  .status.ok { color: #2f9e6e; }
+  .status.err { color: #d9534f; }
+
+  /* ---------- Payment / terms block ---------- */
+  .terms {
+    background: #fff7fa;
+    border: 2px dashed var(--pink);
+    border-radius: 16px;
+    padding: 16px 18px;
+    margin-top: 4px;
+    font-size: 0.87rem;
+    line-height: 1.55;
+    color: #5a4048;
+  }
+  .terms strong { color: var(--ink); }
+  .terms .pay-terms { margin: 6px 0 0 20px; padding: 0; }
+  .terms .pay-terms li { margin-bottom: 2px; }
+  .terms .zelle {
+    display: inline-block;
+    background: var(--ink);
+    color: #fff;
+    border-radius: 8px;
+    padding: 2px 9px;
+    font-weight: 700;
+    letter-spacing: 0.4px;
+    white-space: nowrap;
+  }
+
+  @media (max-width: 560px) {
+    .row { flex-direction: column; gap: 0; }
+    .announce { font-size: 0.82rem; }
+    /* Reserve room for the absolutely-positioned logo (right) and keep the title on one line */
+    .header { padding-left: 20px; padding-right: 108px; text-align: left; }
+    .header h1 { white-space: normal; font-size: 2.275rem; line-height: 1.05; }
+  }
+
+  /* ---------- Store-closed overlay ---------- */
+  body.store-closed .card {
+    filter: grayscale(0.9) opacity(0.55);
+    pointer-events: none;
+  }
+  .store-closed-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(43, 74, 82, 0.82);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+    padding: 24px;
+  }
+  .store-closed-overlay.show { display: flex; }
+  .store-closed-box {
+    background: var(--cream);
+    border-radius: 24px;
+    padding: 32px 28px;
+    text-align: center;
+    max-width: 360px;
+    width: 100%;
+    box-shadow: 0 18px 50px rgba(0,0,0,0.35);
+    border: 2px solid var(--aqua);
+  }
+  .store-closed-box .closed-title {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--ink);
+    margin-bottom: 18px;
+    line-height: 1.3;
+    position: relative;
+    display: inline-block;
+    padding-right: 32px;
+  }
+  .close-popup {
+    position: absolute;
+    top: -30px;
+    right: -157px;          /* moved 5px further right */
+    background: transparent;
+    border: none;
+    font-size: 1.5rem;
+    color: var(--ink);
+    cursor: pointer;
+    line-height: 1;
+    padding: 0;
+    border-radius: 4px;
+  }
+  .close-popup:hover {
+    background: rgba(43, 74, 82, 0.08);
+  }
+  .store-closed-box img {
+    width: 140px;
+    height: 140px;
+    object-fit: contain;
+    border-radius: 14px;
+  }
+</style>
+</head>
+<body>
+  <div class="card">
+
+    <!-- ===== Top announcement ===== -->
+    <div class="announce">
+      <div class="line"><span class="accent line-big">ORDERS NOW OPEN</span></div>
+      <div class="line"><span class="accent line-big">Pick-up: Alameda</span></div>
+    </div>
+
+    <div class="header">
+      <div class="dog-wrap">
+        <img class="dog-img" src="logo.png" alt="Chub Chub Cafe logo">
+      </div>
+      <h1>Chub Chub<span class="cafe-line">Cafe</span></h1>
+      <p>Homemade with love</p>
+    </div>
+
+    <form id="orderForm">
+      <div class="row">
+        <div class="field name-field">
+          <label>Name <span class="req">*</span></label>
+          <input type="text" name="Name" required placeholder="Your name">
+        </div>
+        <div class="field pickup-field">
+          <label>Pick-Up Date:</label>
+          <input type="date" name="Pickup Date" id="pickupDate" min="2026-12-22" value="2026-12-22" aria-label="Pick-Up Date">
+          <div class="date-note">Earliest pick-up: Tue, Dec 22, 2026</div>
+        </div>
+        <div class="field pickup-field">
+          <label>Pick-Up Time:</label>
+          <select name="Pickup Time">
+            <option value="">Select time</option>
+            <option value="AM">AM</option>
+            <option value="PM">PM</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="field">
+        <label>Email <span class="req">*</span></label>
+        <input type="email" name="Email" required placeholder="you@example.com">
+      </div>
+
+      <div class="row">
+        <div class="field">
+          <label>Phone Number <span class="req">*</span></label>
+          <input type="tel" name="Phone" required placeholder="(123) 456-7890">
+        </div>
+        <div class="field">
+          <label>City you're ordering from <span class="req">*</span></label>
+          <input type="text" name="City" required placeholder="e.g. Alameda">
+        </div>
+      </div>
+
+      <div class="field">
+        <label>Menu <span class="req">*</span></label>
+        <div class="menu" id="menu">
+          <div class="menu-group">
+            <div class="menu-group-title"><span>S</span><span>e</span><span>a</span><span>s</span><span>o</span><span>n</span><span>a</span><span>l</span></div>
+            <label class="item" for="qty-peppermint-cocoa">
+              <span class="item-body">
+                <span class="item-name">Peppermint Hot Cocoa Crinkles <span class="item-desc">(1 Dozen)</span></span>
+              </span>
+              <span class="item-price">$40</span>
+              <select class="qty-select" id="qty-peppermint-cocoa" name="Peppermint Hot Cocoa Crinkles" data-item="Peppermint Hot Cocoa Crinkles">
+                <option value="0">0</option>
+                <option value="1">1</option>
+                <option value="2">2</option>
+                <option value="3">3</option>
+                <option value="4">4</option>
+                <option value="5">5</option>
+                <option value="6">6</option>
+                <option value="7">7</option>
+                <option value="8">8</option>
+                <option value="9">9</option>
+                <option value="10">10</option>
+              </select>
+            </label>
+            <label class="item" for="qty-holiday-chub-tub">
+              <span class="item-body">
+                <span class="item-name">Holiday Chub Tub <span class="item-desc">(Assortment)</span></span>
+              </span>
+              <span class="item-price">$50</span>
+              <select class="qty-select" id="qty-holiday-chub-tub" name="Holiday Chub Tub" data-item="Holiday Chub Tub">
+                <option value="0">0</option>
+                <option value="1">1</option>
+                <option value="2">2</option>
+                <option value="3">3</option>
+                <option value="4">4</option>
+                <option value="5">5</option>
+                <option value="6">6</option>
+                <option value="7">7</option>
+                <option value="8">8</option>
+                <option value="9">9</option>
+                <option value="10">10</option>
+              </select>
+            </label>
+            <label class="item" for="qty-diy-kit">
+              <span class="item-body">
+                <span class="item-name">DIY Cookie Kit <span class="item-desc">(6 Large Cookies)</span></span>
+              </span>
+              <span class="item-price">$35</span>
+              <select class="qty-select" id="qty-diy-kit" name="DIY Cookie Kit" data-item="DIY Cookie Kit">
+                <option value="0">0</option>
+                <option value="1">1</option>
+                <option value="2">2</option>
+                <option value="3">3</option>
+                <option value="4">4</option>
+                <option value="5">5</option>
+                <option value="6">6</option>
+                <option value="7">7</option>
+                <option value="8">8</option>
+                <option value="9">9</option>
+                <option value="10">10</option>
+              </select>
+            </label>
+          </div>
+        </div>
+        <div class="menu" id="personalMenu">
+          <div class="menu-group">
+            <div class="menu-group-title">Small Batch Order</div>
+            <label class="item" for="qty-ube-crinkles-personal">
+              <span class="item-body">
+                <span class="item-name">Ube Crinkles <span class="item-desc">(4 Count)</span></span>
+              </span>
+              <span class="item-price">$20</span>
+              <select class="qty-select" id="qty-ube-crinkles-personal" name="Ube Crinkles" data-item="Ube Crinkles">
+                <option value="0">0</option>
+                <option value="1">1</option>
+                <option value="2">2</option>
+                <option value="3">3</option>
+                <option value="4">4</option>
+                <option value="5">5</option>
+                <option value="6">6</option>
+                <option value="7">7</option>
+                <option value="8">8</option>
+                <option value="9">9</option>
+                <option value="10">10</option>
+              </select>
+            </label>
+            <label class="item" for="qty-levain-cookies">
+              <span class="item-body">
+                <span class="item-name">Levain Cookies <em class="avocado">with walnuts</em> <span class="item-desc">(4 Count)</span></span>
+              </span>
+              <span class="item-price">$25</span>
+              <select class="qty-select" id="qty-levain-cookies" name="Levain Cookies with walnuts" data-item="Levain Cookies with walnuts">
+                <option value="0">0</option>
+                <option value="1">1</option>
+                <option value="2">2</option>
+                <option value="3">3</option>
+                <option value="4">4</option>
+                <option value="5">5</option>
+                <option value="6">6</option>
+                <option value="7">7</option>
+                <option value="8">8</option>
+                <option value="9">9</option>
+                <option value="10">10</option>
+              </select>
+            </label>
+            <label class="item" for="qty-spam-musubis">
+              <span class="item-body">
+                <span class="item-name">Spam Musubi <em class="avocado">with avocado</em> <span class="item-desc">(3 Count)</span></span>
+              </span>
+              <span class="item-price">$15</span>
+              <select class="qty-select" id="qty-spam-musubis" name="Spam Musubi" data-item="Spam Musubi">
+                <option value="0">0</option>
+                <option value="1">1</option>
+                <option value="2">2</option>
+                <option value="3">3</option>
+                <option value="4">4</option>
+                <option value="5">5</option>
+                <option value="6">6</option>
+                <option value="7">7</option>
+                <option value="8">8</option>
+                <option value="9">9</option>
+                <option value="10">10</option>
+              </select>
+            </label>
+            <label class="item" for="qty-spam-inaris">
+              <span class="item-body">
+                <span class="item-name">Spam Inari <em class="avocado">with avocado</em> <span class="item-desc">(5 Count)</span></span>
+              </span>
+              <span class="item-price">$12</span>
+              <select class="qty-select" id="qty-spam-inaris" name="Spam Inari" data-item="Spam Inari">
+                <option value="0">0</option>
+                <option value="1">1</option>
+                <option value="2">2</option>
+                <option value="3">3</option>
+                <option value="4">4</option>
+                <option value="5">5</option>
+                <option value="6">6</option>
+                <option value="7">7</option>
+                <option value="8">8</option>
+                <option value="9">9</option>
+                <option value="10">10</option>
+              </select>
+            </label>
+            <label class="item" for="qty-yuzu-tuna-inaris">
+              <span class="item-body">
+                <span class="item-name">Yuzu Miso Tuna Inari <em class="avocado">with avocado</em> <span class="item-desc">(5 Count)</span></span>
+              </span>
+              <span class="item-price">$14</span>
+              <select class="qty-select" id="qty-yuzu-tuna-inaris" name="Yuzu Miso Tuna Inari" data-item="Yuzu Miso Tuna Inari">
+                <option value="0">0</option>
+                <option value="1">1</option>
+                <option value="2">2</option>
+                <option value="3">3</option>
+                <option value="4">4</option>
+                <option value="5">5</option>
+                <option value="6">6</option>
+                <option value="7">7</option>
+                <option value="8">8</option>
+                <option value="9">9</option>
+                <option value="10">10</option>
+              </select>
+            </label>
+            <label class="item" for="qty-plain-inaris">
+              <span class="item-body">
+                <span class="item-name">Plain Inari (Vegetarian) <span class="item-desc">(5 Count)</span></span>
+              </span>
+              <span class="item-price">$10</span>
+              <select class="qty-select" id="qty-plain-inaris" name="Plain Inari (Vegetarian)" data-item="Plain Inari (Vegetarian)">
+                <option value="0">0</option>
+                <option value="1">1</option>
+                <option value="2">2</option>
+                <option value="3">3</option>
+                <option value="4">4</option>
+                <option value="5">5</option>
+                <option value="6">6</option>
+                <option value="7">7</option>
+                <option value="8">8</option>
+                <option value="9">9</option>
+                <option value="10">10</option>
+              </select>
+            </label>
+          </div>
+        </div>
+        <div class="menu" id="partyMenu">
+          <div class="menu-group">
+            <div class="menu-group-title">Party order</div>
+            <label class="item" for="qty-ube-crinkles-party">
+              <span class="item-body">
+                <span class="item-name">Ube Crinkles <span class="item-desc">(1 Dozen)</span></span>
+              </span>
+              <span class="item-price">$45</span>
+              <select class="qty-select" id="qty-ube-crinkles-party" name="Ube Crinkles" data-item="Ube Crinkles">
+                <option value="0">0</option>
+                <option value="1">1</option>
+                <option value="2">2</option>
+                <option value="3">3</option>
+                <option value="4">4</option>
+                <option value="5">5</option>
+                <option value="6">6</option>
+                <option value="7">7</option>
+                <option value="8">8</option>
+                <option value="9">9</option>
+                <option value="10">10</option>
+              </select>
+            </label>
+            <label class="item" for="qty-levain-cookies-party">
+              <span class="item-body">
+                <span class="item-name">Levain Cookies <em class="avocado">with walnuts</em> <span class="item-desc">(4 Count)</span></span>
+              </span>
+              <span class="item-price">$25</span>
+              <select class="qty-select" id="qty-levain-cookies-party" name="Levain Cookies with walnuts" data-item="Levain Cookies with walnuts">
+                <option value="0">0</option>
+                <option value="1">1</option>
+                <option value="2">2</option>
+                <option value="3">3</option>
+                <option value="4">4</option>
+                <option value="5">5</option>
+                <option value="6">6</option>
+                <option value="7">7</option>
+                <option value="8">8</option>
+                <option value="9">9</option>
+                <option value="10">10</option>
+              </select>
+            </label>
+            <label class="item" for="qty-spam-musubis-party">
+              <span class="item-body">
+                <span class="item-name">Spam Musubi <em class="avocado">with avocado</em> <span class="item-desc">(6 Count)</span></span>
+              </span>
+              <span class="item-price">$25</span>
+              <select class="qty-select" id="qty-spam-musubis-party" name="Spam Musubi" data-item="Spam Musubi">
+                <option value="0">0</option>
+                <option value="1">1</option>
+                <option value="2">2</option>
+                <option value="3">3</option>
+                <option value="4">4</option>
+                <option value="5">5</option>
+                <option value="6">6</option>
+                <option value="7">7</option>
+                <option value="8">8</option>
+                <option value="9">9</option>
+                <option value="10">10</option>
+              </select>
+            </label>
+            <label class="item" for="qty-spam-inaris-party">
+              <span class="item-body">
+                <span class="item-name">Spam Inari <em class="avocado">with avocado</em> <span class="item-desc">(20 Count)</span></span>
+              </span>
+              <span class="item-price">$40</span>
+              <select class="qty-select" id="qty-spam-inaris-party" name="Spam Inari" data-item="Spam Inari">
+                <option value="0">0</option>
+                <option value="1">1</option>
+                <option value="2">2</option>
+                <option value="3">3</option>
+                <option value="4">4</option>
+                <option value="5">5</option>
+                <option value="6">6</option>
+                <option value="7">7</option>
+                <option value="8">8</option>
+                <option value="9">9</option>
+                <option value="10">10</option>
+              </select>
+            </label>
+            <label class="item" for="qty-yuzu-tuna-inaris-party">
+              <span class="item-body">
+                <span class="item-name">Yuzu Miso Tuna Inari <em class="avocado">with avocado</em> <span class="item-desc">(20 Count)</span></span>
+              </span>
+              <span class="item-price">$40</span>
+              <select class="qty-select" id="qty-yuzu-tuna-inaris-party" name="Yuzu Miso Tuna Inari" data-item="Yuzu Miso Tuna Inari">
+                <option value="0">0</option>
+                <option value="1">1</option>
+                <option value="2">2</option>
+                <option value="3">3</option>
+                <option value="4">4</option>
+                <option value="5">5</option>
+                <option value="6">6</option>
+                <option value="7">7</option>
+                <option value="8">8</option>
+                <option value="9">9</option>
+                <option value="10">10</option>
+              </select>
+            </label>
+            <label class="item" for="qty-plain-inaris-party">
+              <span class="item-body">
+                <span class="item-name">Plain Inari (Vegetarian) <span class="item-desc">(20 Count)</span></span>
+              </span>
+              <span class="item-price">$35</span>
+              <select class="qty-select" id="qty-plain-inaris-party" name="Plain Inari (Vegetarian)" data-item="Plain Inari (Vegetarian)">
+                <option value="0">0</option>
+                <option value="1">1</option>
+                <option value="2">2</option>
+                <option value="3">3</option>
+                <option value="4">4</option>
+                <option value="5">5</option>
+                <option value="6">6</option>
+                <option value="7">7</option>
+                <option value="8">8</option>
+                <option value="9">9</option>
+                <option value="10">10</option>
+              </select>
+            </label>
+          </div>
+        </div>
+
+        <div class="total-bar">
+          <span>Estimated total</span>
+          <span class="total-value" id="total">$0.00</span>
+        </div>
+        <div class="note">Choose a quantity for each item. We'll confirm final price by text.</div>
+      </div>
+
+      <div class="field">
+        <label><strong>List any additional comments or requests:</strong></label>
+        <textarea name="Special Requests" placeholder="Allergies, Dietary restrictions, Custom orders" style="font-style: italic;"></textarea>
+      </div>
+
+      <button type="submit">Send Order 💌</button>
+      <div class="status" id="status" role="status"></div>
+      <p class="thanks">Thank you for supporting small business! Your order means a lot to us!</p>
+
+      <!-- ===== Bottom terms ===== -->
+      <div class="terms">
+        <strong>Our team will confirm your order &amp; collect payment within 1-3 business days.</strong>
+        <ul class="pay-terms">
+          <li>We accept Zelle, or Venmo.</li>
+          <li>Full payment is due 24 hours after your order is confirmed.</li>
+        </ul>
+      </div>
+    </form>
+  </div>
+
+  <div class="chub-pop" id="chubPop"><div class="chub-box">Have a Chubtastic Day!</div></div>
+
+  <!-- ===== Store-closed overlay ===== -->
+  <div class="store-closed-overlay" id="storeClosedOverlay">
+    <div class="store-closed-box">
+      <div class="closed-title">
+        The store is currently closed.
+        <button type="button" class="close-popup" id="closePopupBtn" aria-label="Close">×</button>
+      </div>
+      <img src="logo.png" alt="Chub Chub Cafe logo">
+    </div>
+  </div>
+
+<script>
+  // 👇 STORE TOGGLE — set to false to close the store (greys out form + shows closed popup)
+  var STORE_OPEN = true;
+
+  // 👇 Paste your deployed Google Apps Script Web App URL here (after setup)
+  const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxq2E7C3NzUb0V8bZo9g5q8VunEcGmdw2rx8ff8NbuJ0TZwOA1Hepk1DQU4_EFd47yU/exec";
+
+  /* ---------- Live estimated total ---------- */
+  /* Prices are 0 until Kat confirms them — set PRICES below to enable totals. */
+  var PRICES = { "Peppermint Hot Cocoa Crinkles": 40, "Holiday Chub Tub": 50, "DIY Cookie Kit": 35, "Ube Crinkles": 20, "Levain Cookies with walnuts": 25, "Spam Musubi": 15, "Spam Inari": 12, "Yuzu Miso Tuna Inari": 14, "Plain Inari (Vegetarian)": 10 };
+  // Party-order prices differ from the personal-order prices for the same item names
+  var PARTY_PRICES = { "Ube Crinkles": 45, "Levain Cookies with walnuts": 25, "Spam Musubi": 25, "Spam Inari": 40, "Yuzu Miso Tuna Inari": 40, "Plain Inari (Vegetarian)": 35 };
+
+  function updateTotal() {
+    var total = 0;
+    document.querySelectorAll('.menu .qty-select').forEach(function (sel) {
+      var qty = parseInt(sel.value || "0", 10) || 0;
+      var party = sel.closest('#partyMenu');
+      total += ((party ? PARTY_PRICES[sel.dataset.item] : PRICES[sel.dataset.item]) || 0) * qty;
+    });
+    document.getElementById('total').textContent = '$' + total.toFixed(2);
+    return total;
+  }
+
+  document.querySelectorAll('.menu').forEach(function (m) {
+    m.addEventListener('change', function (e) {
+      if (e.target.classList.contains('qty-select')) updateTotal();
+    });
+  });
+
+  /* ---------- Chubtastic pop-up (visible 2s, fades over 2s) ---------- */
+  function showChubPop() {
+    var el = document.getElementById("chubPop");
+    el.classList.add("show");
+    setTimeout(function () { el.classList.remove("show"); }, 2000);
+  }
+
+  /* ---------- Submit ---------- */
+  document.getElementById("orderForm").addEventListener("submit", function (e) {
+    e.preventDefault();
+    const f = e.target;
+    const get = (n) => (f.elements[n] ? f.elements[n].value.trim() : "");
+    const status = document.getElementById("status");
+    const btn = f.querySelector("button[type=submit]");
+
+    // Collect selected quantities, e.g. "2 × Inari"
+    const picked = [];
+    document.querySelectorAll('.menu .qty-select').forEach(function (sel) {
+      const qty = parseInt(sel.value || "0", 10) || 0;
+      if (qty > 0) picked.push(qty + " × " + sel.dataset.item);
+    });
+    if (!picked.length) {
+      status.textContent = "Please choose at least one item.";
+      status.className = "status err";
+      return;
+    }
+
+    const data = {
+      name: get("Name"),
+      email: get("Email"),
+      phone: get("Phone"),
+      pickupDate: get("Pickup Date") ? new Date(get("Pickup Date") + "T00:00:00").toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric", year: "numeric" }) : "",
+      pickupTime: get("Pickup Time"),
+      neededBy: "City: " + get("City"),
+      items: picked.join("; ") + " — Total $" + updateTotal().toFixed(2),
+      special: get("Special Requests")
+    };
+
+    btn.disabled = true;
+    btn.textContent = "Sending...";
+    status.textContent = "";
+    status.className = "status";
+
+    fetch(SCRIPT_URL, {
+      method: "POST",
+      mode: "no-cors",
+      headers: { "Content-Type": "text/plain;charset=utf-8" },
+      body: JSON.stringify(data)
+    })
+      .then(function () {
+        btn.disabled = false;
+        btn.textContent = "Send Order 💌";
+        status.textContent = "Order sent! We'll text you to confirm. 🧁";
+        status.className = "status ok";
+        showChubPop();
+        f.reset();
+        document.querySelectorAll('.menu .qty-select').forEach(function (sel) { sel.value = '0'; });
+        updateTotal();
+      })
+      .catch(function () {
+        btn.disabled = false;
+        btn.textContent = "Send Order 💌";
+        status.textContent = "Something went wrong. Please try again.";
+        status.className = "status err";
+      });
+  });
+
+  updateTotal();
+
+  /* ---------- Store open/closed toggle ---------- */
+  function applyStoreState() {
+    var overlay = document.getElementById("storeClosedOverlay");
+    if (STORE_OPEN) {
+      // Open: nothing to grey out, no popup
+      document.body.classList.remove("store-closed");
+      overlay.classList.remove("show");
+      return;
+    }
+    // Closed: grey out the card and disable all form controls
+    document.body.classList.add("store-closed");
+    overlay.classList.add("show");
+    document.getElementById("orderForm").querySelectorAll(
+      "input, select, textarea, button"
+    ).forEach(function (el) { el.disabled = true; });
+  }
+
+  // Allow closing the popup without re-opening the store
+  document.getElementById("closePopupBtn").addEventListener("click", function () {
+    document.getElementById("storeClosedOverlay").classList.remove("show");
+  });
+
+  applyStoreState();
+</script>
+</body>
+</html>
