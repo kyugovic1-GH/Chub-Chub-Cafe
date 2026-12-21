@@ -47,6 +47,7 @@
     letter-spacing: 0.2px;
   }
   .announce .line-pull-left { padding-left: 32px; }
+  .announce .line-big { font-size: 1.21rem; }
   .announce .line-offset { padding-left: 88px; }
   .announce .delivery-note { font-style: italic; }
   .announce .line + .line { margin-top: 2px; }
@@ -119,7 +120,7 @@
   #orderForm > .row:first-child .pickup-field { flex: 0 0 auto; width: 110px; }
   #orderForm > .row:first-child .pickup-field select { width: 110px; }
   /* 85% of the current 0.98rem select size, rounded up */
-  #orderForm > .row:first-child .pickup-field select { font-size: 0.84rem; }
+  #orderForm > .row:first-child .pickup-field select { font-size: 0.68rem; }
   .note { font-size: 0.82rem; color: #6b939b; margin-top: 5px; }
 
   /* ---------- Item checklist ---------- */
@@ -336,8 +337,8 @@
 
     <!-- ===== Top announcement ===== -->
     <div class="announce">
-      <div class="line"><span class="accent">Orders open!</span></div>
-      <div class="line line-pull-left"><span class="accent">Alameda Pick-up:</span></div>
+      <div class="line"><span class="accent line-big">Orders open!</span></div>
+      <div class="line line-pull-left"><span class="accent line-big">Alameda Pick-up:</span></div>
       <div class="line line-offset"><span class="accent delivery-note">Delivery coming soon.</span></div>
     </div>
 
