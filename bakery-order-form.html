@@ -152,6 +152,7 @@
   .item:hover { background: #f7fcfe; }
   .item-body { flex: 1; min-width: 0; }
   .item-name { font-size: 0.94rem; font-weight: 600; display: block; }
+  .item-name .avocado { font-style: italic; font-weight: 400; color: #6b939b; }
   .item-desc { font-size: 0.8rem; color: #6b939b; display: block; margin-top: 1px; }
   .item-price {
     font-size: 0.9rem;
@@ -430,10 +431,10 @@
         </div>
         <div class="menu" id="personalMenu">
           <div class="menu-group">
-            <div class="menu-group-title">Personal order</div>
+            <div class="menu-group-title">Small Batch Order</div>
             <label class="item" for="qty-ube-crinkles-personal">
               <span class="item-body">
-                <span class="item-name">Ube Crinkles <span class="item-desc">(4 Counts)</span></span>
+                <span class="item-name">Ube Crinkles <span class="item-desc">(4 Count)</span></span>
               </span>
               <span class="item-price">$20</span>
               <select class="qty-select" id="qty-ube-crinkles-personal" name="Ube Crinkles" data-item="Ube Crinkles">
@@ -452,10 +453,10 @@
             </label>
             <label class="item" for="qty-levain-cookies">
               <span class="item-body">
-                <span class="item-name">Levain Cookies <span class="item-desc">(4 Counts)</span></span>
+                <span class="item-name">Levain Cookies with walnuts <span class="item-desc">(4 Count)</span></span>
               </span>
               <span class="item-price">$25</span>
-              <select class="qty-select" id="qty-levain-cookies" name="Levain Cookies" data-item="Levain Cookies">
+              <select class="qty-select" id="qty-levain-cookies" name="Levain Cookies with walnuts" data-item="Levain Cookies with walnuts">
                 <option value="0">0</option>
                 <option value="1">1</option>
                 <option value="2">2</option>
@@ -471,10 +472,10 @@
             </label>
             <label class="item" for="qty-spam-musubis">
               <span class="item-body">
-                <span class="item-name">Spam Musubis <span class="item-desc">(3 Counts)</span></span>
+                <span class="item-name">Spam Musubi <em class="avocado">with avocado</em> <span class="item-desc">(3 Count)</span></span>
               </span>
               <span class="item-price">$15</span>
-              <select class="qty-select" id="qty-spam-musubis" name="Spam Musubis" data-item="Spam Musubis">
+              <select class="qty-select" id="qty-spam-musubis" name="Spam Musubi" data-item="Spam Musubi">
                 <option value="0">0</option>
                 <option value="1">1</option>
                 <option value="2">2</option>
@@ -490,10 +491,10 @@
             </label>
             <label class="item" for="qty-spam-inaris">
               <span class="item-body">
-                <span class="item-name">Spam Inaris <span class="item-desc">(5 Counts)</span></span>
+                <span class="item-name">Spam Inari <em class="avocado">with avocado</em> <span class="item-desc">(5 Count)</span></span>
               </span>
               <span class="item-price">$12</span>
-              <select class="qty-select" id="qty-spam-inaris" name="Spam Inaris" data-item="Spam Inaris">
+              <select class="qty-select" id="qty-spam-inaris" name="Spam Inari" data-item="Spam Inari">
                 <option value="0">0</option>
                 <option value="1">1</option>
                 <option value="2">2</option>
@@ -509,10 +510,10 @@
             </label>
             <label class="item" for="qty-yuzu-tuna-inaris">
               <span class="item-body">
-                <span class="item-name">Yuzu Tuna Inaris <span class="item-desc">(5 Counts)</span></span>
+                <span class="item-name">Yuzu Tuna Inari <em class="avocado">with avocado</em> <span class="item-desc">(5 Count)</span></span>
               </span>
               <span class="item-price">$14</span>
-              <select class="qty-select" id="qty-yuzu-tuna-inaris" name="Yuzu Tuna Inaris" data-item="Yuzu Tuna Inaris">
+              <select class="qty-select" id="qty-yuzu-tuna-inaris" name="Yuzu Tuna Inari" data-item="Yuzu Tuna Inari">
                 <option value="0">0</option>
                 <option value="1">1</option>
                 <option value="2">2</option>
@@ -528,10 +529,10 @@
             </label>
             <label class="item" for="qty-plain-inaris">
               <span class="item-body">
-                <span class="item-name">Plain Inaris (Vegetarian) <span class="item-desc">(5 Counts)</span></span>
+                <span class="item-name">Plain Inari (Vegetarian) <em class="avocado">with avocado</em> <span class="item-desc">(5 Count)</span></span>
               </span>
               <span class="item-price">$10</span>
-              <select class="qty-select" id="qty-plain-inaris" name="Plain Inaris (Vegetarian)" data-item="Plain Inaris (Vegetarian)">
+              <select class="qty-select" id="qty-plain-inaris" name="Plain Inari (Vegetarian)" data-item="Plain Inari (Vegetarian)">
                 <option value="0">0</option>
                 <option value="1">1</option>
                 <option value="2">2</option>
@@ -571,10 +572,10 @@
             </label>
             <label class="item" for="qty-levain-cookies-party">
               <span class="item-body">
-                <span class="item-name">Levain Cookies <span class="item-desc">(4 Counts)</span></span>
+                <span class="item-name">Levain Cookies with walnuts <span class="item-desc">(4 Count)</span></span>
               </span>
               <span class="item-price">$25</span>
-              <select class="qty-select" id="qty-levain-cookies-party" name="Levain Cookies" data-item="Levain Cookies">
+              <select class="qty-select" id="qty-levain-cookies-party" name="Levain Cookies with walnuts" data-item="Levain Cookies with walnuts">
                 <option value="0">0</option>
                 <option value="1">1</option>
                 <option value="2">2</option>
@@ -590,10 +591,10 @@
             </label>
             <label class="item" for="qty-spam-musubis-party">
               <span class="item-body">
-                <span class="item-name">Spam Musubis <span class="item-desc">(6 Counts)</span></span>
+                <span class="item-name">Spam Musubi <em class="avocado">with avocado</em> <span class="item-desc">(6 Count)</span></span>
               </span>
               <span class="item-price">$25</span>
-              <select class="qty-select" id="qty-spam-musubis-party" name="Spam Musubis" data-item="Spam Musubis">
+              <select class="qty-select" id="qty-spam-musubis-party" name="Spam Musubi" data-item="Spam Musubi">
                 <option value="0">0</option>
                 <option value="1">1</option>
                 <option value="2">2</option>
@@ -609,10 +610,10 @@
             </label>
             <label class="item" for="qty-spam-inaris-party">
               <span class="item-body">
-                <span class="item-name">Spam Inaris <span class="item-desc">(20 Counts)</span></span>
+                <span class="item-name">Spam Inari <em class="avocado">with avocado</em> <span class="item-desc">(20 Count)</span></span>
               </span>
               <span class="item-price">$40</span>
-              <select class="qty-select" id="qty-spam-inaris-party" name="Spam Inaris" data-item="Spam Inaris">
+              <select class="qty-select" id="qty-spam-inaris-party" name="Spam Inari" data-item="Spam Inari">
                 <option value="0">0</option>
                 <option value="1">1</option>
                 <option value="2">2</option>
@@ -628,10 +629,10 @@
             </label>
             <label class="item" for="qty-yuzu-tuna-inaris-party">
               <span class="item-body">
-                <span class="item-name">Yuzu Tuna Inaris <span class="item-desc">(20 Counts)</span></span>
+                <span class="item-name">Yuzu Tuna Inari <em class="avocado">with avocado</em> <span class="item-desc">(20 Count)</span></span>
               </span>
               <span class="item-price">$40</span>
-              <select class="qty-select" id="qty-yuzu-tuna-inaris-party" name="Yuzu Tuna Inaris" data-item="Yuzu Tuna Inaris">
+              <select class="qty-select" id="qty-yuzu-tuna-inaris-party" name="Yuzu Tuna Inari" data-item="Yuzu Tuna Inari">
                 <option value="0">0</option>
                 <option value="1">1</option>
                 <option value="2">2</option>
@@ -647,10 +648,10 @@
             </label>
             <label class="item" for="qty-plain-inaris-party">
               <span class="item-body">
-                <span class="item-name">Plain Inaris (Vegetarian) <span class="item-desc">(20 Counts)</span></span>
+                <span class="item-name">Plain Inari (Vegetarian) <em class="avocado">with avocado</em> <span class="item-desc">(20 Count)</span></span>
               </span>
               <span class="item-price">$35</span>
-              <select class="qty-select" id="qty-plain-inaris-party" name="Plain Inaris (Vegetarian)" data-item="Plain Inaris (Vegetarian)">
+              <select class="qty-select" id="qty-plain-inaris-party" name="Plain Inari (Vegetarian)" data-item="Plain Inari (Vegetarian)">
                 <option value="0">0</option>
                 <option value="1">1</option>
                 <option value="2">2</option>
@@ -711,9 +712,9 @@
 
   /* ---------- Live estimated total ---------- */
   /* Prices are 0 until Kat confirms them — set PRICES below to enable totals. */
-  var PRICES = { "Peppermint Hot Cocoa Crinkles": 40, "Holiday Chub Tub": 50, "DIY Cookie Kit": 35, "Ube Crinkles": 20, "Levain Cookies": 25, "Spam Musubis": 15, "Spam Inaris": 12, "Yuzu Tuna Inaris": 14, "Plain Inaris (Vegetarian)": 10 };
+  var PRICES = { "Peppermint Hot Cocoa Crinkles": 40, "Holiday Chub Tub": 50, "DIY Cookie Kit": 35, "Ube Crinkles": 20, "Levain Cookies with walnuts": 25, "Spam Musubi": 15, "Spam Inari": 12, "Yuzu Tuna Inari": 14, "Plain Inari (Vegetarian)": 10 };
   // Party-order prices differ from the personal-order prices for the same item names
-  var PARTY_PRICES = { "Ube Crinkles": 45, "Levain Cookies": 25, "Spam Musubis": 25, "Spam Inaris": 40, "Yuzu Tuna Inaris": 40, "Plain Inaris (Vegetarian)": 35 };
+  var PARTY_PRICES = { "Ube Crinkles": 45, "Levain Cookies with walnuts": 25, "Spam Musubi": 25, "Spam Inari": 40, "Yuzu Tuna Inari": 40, "Plain Inari (Vegetarian)": 35 };
 
   function updateTotal() {
     var total = 0;
