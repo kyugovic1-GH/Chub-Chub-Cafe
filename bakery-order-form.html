@@ -839,7 +839,7 @@
       return;
     }
     if (pd < PICKUP_MIN) {
-      status.textContent = "Pick-Up Date must be on or after 12/22/2026.";
+      status.textContent = "Pick-Up Date must be on or after " + fmtMMDDYYYY(PICKUP_MIN) + ".";
       status.className = "status err";
       return;
     }
@@ -890,9 +890,12 @@
   });
 
 
-  /* ---------- mm/dd/yyyy pick-up date with greyed-out dates before 12/22/2026 ---------- */
-  var PICKUP_MIN = new Date(2026, 11, 22);
-  var calMonth = new Date(2026, 11, 1);
+  /* ---------- mm/dd/yyyy pick-up date with greyed-out dates before (today + 2 days) ---------- */
+  var PICKUP_MIN;
+  // earliest pick-up = 2 days after today (computed live on each page load)
+  var TODAY = new Date();
+  PICKUP_MIN = new Date(TODAY.getFullYear(), TODAY.getMonth(), TODAY.getDate() + 2);
+  var calMonth = new Date(PICKUP_MIN.getFullYear(), PICKUP_MIN.getMonth(), 1);
 
   function pad2(n) { return (n < 10 ? "0" : "") + n; }
   function parseMMDDYYYY(str) {
@@ -935,6 +938,9 @@
     renderCal();
     calPop.classList.add("show");
   }
+  dateInput.placeholder = "mm/dd/yyyy";
+  dateInput.min = "";
+  dateInput.setAttribute("min-date", fmtMMDDYYYY(PICKUP_MIN));
   dateInput.addEventListener("focus", openCal);
   dateInput.addEventListener("click", openCal);
   document.getElementById("calPrev").addEventListener("click", function (e) {
