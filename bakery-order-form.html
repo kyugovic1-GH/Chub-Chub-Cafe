@@ -850,12 +850,13 @@
     }
 
     const data = {
+      timestamp: new Date().toISOString(),
       name: get("Name"),
-      email: get("Email"),
       phone: get("Phone"),
+      email: get("Email"),
       pickupDate: get("Pickup Date"),
       pickupTime: get("Pickup Time"),
-      neededBy: "City: " + get("City"),
+      city: get("City"),
       items: picked.join("; ") + " — Total $" + updateTotal().toFixed(2),
       special: get("Special Requests")
     };
