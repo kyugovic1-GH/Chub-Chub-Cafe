@@ -401,8 +401,8 @@
           <input type="text" name="Name" required placeholder="Your name">
         </div>
         <div class="field pickup-field">
-          <label>Pick-Up Date:</label>
-          <input type="text" name="Pickup Date" id="pickupDate" inputmode="numeric" placeholder="mm/dd/yyyy" pattern="\d{2}/\d{2}/\d{4}" maxlength="10" aria-label="Pick-Up Date (mm/dd/yyyy)" autocomplete="off">
+          <label>Pick-Up Date: <span class="req">*</span></label>
+          <input type="text" name="Pickup Date" id="pickupDate" required inputmode="numeric" placeholder="mm/dd/yyyy" pattern="\d{2}/\d{2}/\d{4}" maxlength="10" aria-label="Pick-Up Date (mm/dd/yyyy)" autocomplete="off">
           <div class="cal-pop" id="calPop" role="dialog" aria-label="Choose pick-up date">
             <div class="cal-head">
               <button type="button" class="cal-nav" id="calPrev" aria-label="Previous month">&#8249;</button>
