@@ -122,6 +122,21 @@
   #orderForm > .row:first-child .pickup-field select { width: 110px; }
   /* 85% of the current 0.98rem select size, rounded up */
   #orderForm > .row:first-child .pickup-field select { font-size: 0.68rem; }
+  #orderForm > .row:first-child .pickup-field input[type="text"] { width: 100%; font-size: 0.72rem; padding: 9px 8px; }
+  #orderForm > .row:first-child .pickup-field .date-note { font-size: 0.62rem; color: #6b939b; margin-top: 4px; line-height: 1.2; }
+  .pickup-field { position: relative; }
+  .cal-pop { display: none; position: absolute; top: 100%; left: 0; margin-top: 6px; z-index: 1500; background: #fff; border: 2px solid #cfe9ef; border-radius: 12px; box-shadow: 0 10px 28px rgba(43,74,82,0.22); padding: 10px; width: 240px; }
+  .cal-pop.show { display: block; }
+  .cal-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 6px; }
+  .cal-title { font-size: 0.8rem; font-weight: 700; color: var(--ink); }
+  .cal-nav { width: 26px; padding: 2px; font-size: 1rem; line-height: 1; background: #eef9fb; color: var(--ink); border: 1px solid #cfe9ef; border-radius: 8px; cursor: pointer; }
+  .cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 2px; }
+  .cal-dow { font-size: 0.62rem; font-weight: 700; color: #6b939b; text-align: center; padding: 2px 0; }
+  .cal-day { font-size: 0.72rem; padding: 4px 0; text-align: center; border-radius: 6px; border: none; background: transparent; color: var(--ink); cursor: pointer; }
+  .cal-day:hover:not(:disabled) { background: #d9f2f6; }
+  .cal-day:disabled { color: #c3ced1; cursor: default; }
+  .cal-day.sel { background: var(--aqua-dark); color: #fff; font-weight: 700; }
+  .cal-day.empty { visibility: hidden; }
   .note { font-size: 0.82rem; color: #6b939b; margin-top: 5px; }
 
   /* ---------- Item checklist ---------- */
@@ -388,22 +403,16 @@
         </div>
         <div class="field pickup-field">
           <label>Pick-Up Date:</label>
-          <select name="Pickup Date">
-            <option value="">Select date</option>
-            <option value="Dec 23">Wed, Dec 23</option>
-            <option value="Dec 24">Thu, Dec 24 (Christmas Eve)</option>
-            <option value="Dec 25">Fri, Dec 25 (Christmas Day)</option>
-            <option value="Dec 26">Sat, Dec 26</option>
-            <option value="Dec 27">Sun, Dec 27</option>
-            <option value="Dec 28">Mon, Dec 28</option>
-            <option value="Dec 29">Tue, Dec 29</option>
-            <option value="Dec 30">Wed, Dec 30</option>
-            <option value="Dec 31">Thu, Dec 31</option>
-            <option value="Jan 1">Fri, Jan 1</option>
-            <option value="Jan 2">Sat, Jan 2</option>
-            <option value="Jan 3">Sun, Jan 3</option>
-            <option value="Jan 4">Mon, Jan 4</option>
-          </select>
+          <input type="text" name="Pickup Date" id="pickupDate" inputmode="numeric" placeholder="mm/dd/yyyy" pattern="\d{2}/\d{2}/\d{4}" maxlength="10" aria-label="Pick-Up Date (mm/dd/yyyy)" autocomplete="off">
+          <div class="date-note">mm/dd/yyyy — earliest 12/22/2026</div>
+          <div class="cal-pop" id="calPop" role="dialog" aria-label="Choose pick-up date">
+            <div class="cal-head">
+              <button type="button" class="cal-nav" id="calPrev" aria-label="Previous month">&#8249;</button>
+              <span class="cal-title" id="calTitle"></span>
+              <button type="button" class="cal-nav" id="calNext" aria-label="Next month">&#8250;</button>
+            </div>
+            <div class="cal-grid" id="calGrid"></div>
+          </div>
         </div>
         <div class="field pickup-field">
           <label>Pick-Up Time:</label>
@@ -825,6 +834,17 @@
       const qty = parseInt(sel.value || "0", 10) || 0;
       if (qty > 0) picked.push(qty + " × " + sel.dataset.item);
     });
+    var pd = parseMMDDYYYY(get("Pickup Date"));
+    if (!pd) {
+      status.textContent = "Please enter a Pick-Up Date as mm/dd/yyyy.";
+      status.className = "status err";
+      return;
+    }
+    if (pd < PICKUP_MIN) {
+      status.textContent = "Pick-Up Date must be on or after 12/22/2026.";
+      status.className = "status err";
+      return;
+    }
     if (!picked.length) {
       status.textContent = "Please choose at least one item.";
       status.className = "status err";
@@ -869,6 +889,72 @@
         status.textContent = "Something went wrong. Please try again.";
         status.className = "status err";
       });
+  });
+
+
+  /* ---------- mm/dd/yyyy pick-up date with greyed-out dates before 12/22/2026 ---------- */
+  var PICKUP_MIN = new Date(2026, 11, 22);
+  var calMonth = new Date(2026, 11, 1);
+
+  function pad2(n) { return (n < 10 ? "0" : "") + n; }
+  function parseMMDDYYYY(str) {
+    var m = /^(\d{2})\/(\d{2})\/(\d{4})$/.exec(str || "");
+    if (!m) return null;
+    var d = new Date(+m[3], +m[2] - 1, +m[1]);
+    if (d.getFullYear() !== +m[3] || d.getMonth() !== +m[2] - 1 || d.getDate() !== +m[1]) return null;
+    return d;
+  }
+  function fmtMMDDYYYY(d) { return pad2(d.getMonth() + 1) + "/" + pad2(d.getDate()) + "/" + d.getFullYear(); }
+
+  var dateInput = document.getElementById("pickupDate");
+  dateInput.addEventListener("input", function () {
+    var v = dateInput.value.replace(/[^0-9]/g, "").slice(0, 8);
+    dateInput.value = v.length > 4 ? v.slice(0, 2) + "/" + v.slice(2, 4) + "/" + v.slice(4) : v.length > 2 ? v.slice(0, 2) + "/" + v.slice(2) : v;
+  });
+
+  var calPop = document.getElementById("calPop");
+  var calTitle = document.getElementById("calTitle");
+  var calGrid = document.getElementById("calGrid");
+
+  function renderCal() {
+    calTitle.textContent = calMonth.toLocaleDateString("en-US", { month: "long", year: "numeric" });
+    var html = ["S","M","T","W","T","F","S"].map(function (d) { return '<div class="cal-dow">' + d + '</div>'; }).join("");
+    var first = new Date(calMonth.getFullYear(), calMonth.getMonth(), 1).getDay();
+    for (var i = 0; i < first; i++) html += '<button type="button" class="cal-day empty" disabled tabindex="-1"></button>';
+    var days = new Date(calMonth.getFullYear(), calMonth.getMonth() + 1, 0).getDate();
+    var picked = parseMMDDYYYY(dateInput.value);
+    for (var d = 1; d <= days; d++) {
+      var cur = new Date(calMonth.getFullYear(), calMonth.getMonth(), d);
+      var disabled = cur < PICKUP_MIN ? ' disabled' : '';
+      var sel = picked && cur.getTime() === picked.getTime() ? ' sel' : '';
+      html += '<button type="button" class="cal-day' + sel + '" data-day="' + d + '"' + disabled + '>' + d + '</button>';
+    }
+    calGrid.innerHTML = html;
+  }
+  function openCal() {
+    var picked = parseMMDDYYYY(dateInput.value);
+    if (picked) calMonth = new Date(picked.getFullYear(), picked.getMonth(), 1);
+    renderCal();
+    calPop.classList.add("show");
+  }
+  dateInput.addEventListener("focus", openCal);
+  dateInput.addEventListener("click", openCal);
+  document.getElementById("calPrev").addEventListener("click", function (e) {
+    e.preventDefault(); calMonth = new Date(calMonth.getFullYear(), calMonth.getMonth() - 1, 1); renderCal();
+  });
+  document.getElementById("calNext").addEventListener("click", function (e) {
+    e.preventDefault(); calMonth = new Date(calMonth.getFullYear(), calMonth.getMonth() + 1, 1); renderCal();
+  });
+  calGrid.addEventListener("click", function (e) {
+    var btn = e.target.closest(".cal-day");
+    if (!btn || btn.disabled || btn.classList.contains("empty")) return;
+    var d = new Date(calMonth.getFullYear(), calMonth.getMonth(), +btn.dataset.day);
+    dateInput.value = fmtMMDDYYYY(d);
+    calPop.classList.remove("show");
+    dateInput.dispatchEvent(new Event("change"));
+  });
+  document.addEventListener("click", function (e) {
+    if (!e.target.closest(".pickup-field")) calPop.classList.remove("show");
   });
 
   updateTotal();
