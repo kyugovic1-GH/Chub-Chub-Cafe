@@ -123,7 +123,6 @@
   /* 85% of the current 0.98rem select size, rounded up */
   #orderForm > .row:first-child .pickup-field select { font-size: 0.68rem; }
   #orderForm > .row:first-child .pickup-field input[type="text"] { width: 100%; font-size: 0.72rem; padding: 9px 8px; }
-  #orderForm > .row:first-child .pickup-field .date-note { font-size: 0.62rem; color: #6b939b; margin-top: 4px; line-height: 1.2; }
   .pickup-field { position: relative; }
   .cal-pop { display: none; position: absolute; top: 100%; left: 0; margin-top: 6px; z-index: 1500; background: #fff; border: 2px solid #cfe9ef; border-radius: 12px; box-shadow: 0 10px 28px rgba(43,74,82,0.22); padding: 10px; width: 240px; }
   .cal-pop.show { display: block; }
@@ -404,7 +403,6 @@
         <div class="field pickup-field">
           <label>Pick-Up Date:</label>
           <input type="text" name="Pickup Date" id="pickupDate" inputmode="numeric" placeholder="mm/dd/yyyy" pattern="\d{2}/\d{2}/\d{4}" maxlength="10" aria-label="Pick-Up Date (mm/dd/yyyy)" autocomplete="off">
-          <div class="date-note">mm/dd/yyyy</div>
           <div class="cal-pop" id="calPop" role="dialog" aria-label="Choose pick-up date">
             <div class="cal-head">
               <button type="button" class="cal-nav" id="calPrev" aria-label="Previous month">&#8249;</button>
