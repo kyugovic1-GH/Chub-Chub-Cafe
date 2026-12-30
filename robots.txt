@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://kyugovic1-gh.github.io/Chub-Chub-Cafe/sitemap.xml
